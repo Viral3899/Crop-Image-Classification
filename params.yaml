@@ -1,8 +1,8 @@
 AUGMENTATION: True
-IMAGE_SIZE: [299, 299, 3] #as INCEPTIONV3 model size
+IMAGE_SIZE: [380, 380, 3] # EfficientNetB4 optimal input size
 BATCH_SIZE: 16
 INCLUDED_TOP: False
-EPOCHS: 20
+EPOCHS: 30  # Increased epochs with early stopping
 CLASSES: 30
 WEIGHTS: imagenet
-LEARNING_RATE: 0.01
+LEARNING_RATE: 0.001  # Lower learning rate for Adam optimizer

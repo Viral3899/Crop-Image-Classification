@@ -36,13 +36,17 @@ class Training:
         )
 
         if self.config.params_is_augmentation:
+            # Enhanced data augmentation for better generalization
             train_datagenerator = tf.keras.preprocessing.image.ImageDataGenerator(
                 rotation_range=40,
                 horizontal_flip=True,
+                vertical_flip=False,  # Not recommended for crops
                 width_shift_range=0.2,
                 height_shift_range=0.2,
                 shear_range=0.2,
                 zoom_range=0.2,
+                brightness_range=[0.8, 1.2],  # Brightness variation
+                fill_mode='nearest',
                 **datagenerator_kwargs
             )
         else:
